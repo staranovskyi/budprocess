@@ -288,6 +288,7 @@ details p a:hover{color:var(--ink)}
 .rv-dist button:disabled{cursor:default;color:var(--muted)}
 .rv-dist button span:last-child{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
 .rv-bar{height:8px;border-radius:999px;background:#EEECE6;overflow:hidden}.rv-bar i{display:block;height:100%;background:var(--amber);border-radius:999px}
+#sm_box[hidden]+.btn{margin-top:0 !important}
 .rv-box .btn{width:100%;margin-top:20px;padding:13px 18px;font-size:16px}
 .rv-rules{margin:14px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5;text-align:center}
 .rv-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -434,8 +435,10 @@ gtag('config', 'G-2LT3V3W7FC');
 <div class="rv-grid">
 <aside class="rv-side" aria-label="Підсумок відгуків">
 <div class="rv-box">
+<div id="sm_box" hidden>
 <div class="rv-avg"><big id="sm_avg">—</big><div><span class="rv-stars" id="sm_st" aria-hidden="true">★★★★★<i style="width:0">★★★★★</i></span><small id="sm_n">завантажуємо…</small></div></div>
 <ul class="rv-dist" id="sm_dist" aria-label="Фільтр за оцінкою"></ul>
+</div>
 <a class="btn btn-amber" id="rv_write" href="#write">Написати відгук</a>
 <p class="rv-rules">Публікуємо після перевірки, зазвичай протягом доби.</p>
 </div>
@@ -500,7 +503,9 @@ gtag('config', 'G-2LT3V3W7FC');
   var SVC={codes:'codes',avk:'avk',review:'rev',tender:'rev'}, PAGE=10;
   var data={items:[],count:0,avg:0,dist:{},services:{}}, F={svc:'',rating:0,sort:'new',shown:PAGE};
 
+  var SUMMARY_MIN=10;   // середню і смужки показуємо від 10 відгуків (рішення власника 2026-12-11: при кількох відгуках блок виглядає порожнім)
   function summary(){
+    $('sm_box').hidden=data.count<SUMMARY_MIN;
     $('sm_avg').textContent=data.count?data.avg.toFixed(1).replace('.',','):'—';
     $('sm_st').querySelector('i').style.width=(data.avg/5*100)+'%';
     $('sm_n').textContent=data.count?data.count+' '+plural(data.count,'відгук','відгуки','відгуків'):'відгуків ще немає';
