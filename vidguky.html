@@ -331,7 +331,15 @@ details p a:hover{color:var(--ink)}
 .rv-f fieldset{border:0;padding:0;margin:0;min-width:0}
 .rv-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .rv-ferr{color:#9B2C2C;font-size:14px;margin-top:6px}
-.rv-cnt{font-size:13px;color:var(--muted);text-align:right;margin-top:4px;font-variant-numeric:tabular-nums}.rv-cnt.low{color:#9B2C2C}
+.rv-cnt{font-size:13px;color:var(--muted);text-align:right;margin-left:auto;font-variant-numeric:tabular-nums}.rv-cnt.low{color:#9B2C2C}
+/* емодзі під полем відгуку: кнопка відкриває панель, клік вставляє в позицію курсора */
+.rv-under{position:relative;display:flex;align-items:center;gap:12px;margin-top:6px}
+.rv-emo-b{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;color:var(--muted);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px 4px 8px;cursor:pointer}
+.rv-emo-b span{font-size:18px;line-height:1}.rv-emo-b:hover,.rv-emo-b[aria-expanded=true]{border-color:var(--ink);color:var(--ink)}
+.rv-emo{position:absolute;left:0;top:calc(100% + 6px);z-index:5;display:grid;grid-template-columns:repeat(8,40px);gap:2px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.rv-emo button{width:40px;height:40px;font-size:22px;line-height:1;background:none;border:0;border-radius:8px;cursor:pointer}
+.rv-emo button:hover,.rv-emo button:focus-visible{background:var(--amber-soft)}
+@media(max-width:400px){.rv-emo{grid-template-columns:repeat(6,40px)}}
 .rv-sub{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.45}
 .rv-rate{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .rv-srow{display:flex;gap:2px}
@@ -447,7 +455,7 @@ gtag('config', 'G-2LT3V3W7FC');
 <div>
 <label class="l" for="w_text">Відгук</label>
 <textarea id="w_text" maxlength="2000" aria-describedby="w_cnt e_text" placeholder="Що вам допомогло? Скільки часу зекономили? Що було незручно?"></textarea>
-<div class="rv-cnt" id="w_cnt">0 / 2000</div>
+<div class="rv-under"><button class="rv-emo-b" id="w_emo_b" type="button" aria-expanded="false" aria-controls="w_emo"><span aria-hidden="true">😊</span>Емодзі</button><div class="rv-emo" id="w_emo" role="group" aria-label="Емодзі" hidden></div><div class="rv-cnt" id="w_cnt">0 / 2000</div></div>
 <div class="rv-ferr" id="e_text" hidden></div>
 </div>
 <div class="rv-two">
@@ -567,6 +575,16 @@ gtag('config', 'G-2LT3V3W7FC');
   $('w_name').addEventListener('input',function(){if(this.value.trim().length>=2){$('e_name').hidden=true;this.removeAttribute('aria-invalid')}saveDraft()});
   $('w_email').addEventListener('input',function(){$('e_email').hidden=true;this.removeAttribute('aria-invalid');saveDraft()});
   ['w_role','w_svc'].forEach(function(id){$(id).addEventListener('input',saveDraft);$(id).addEventListener('change',saveDraft)});
+  var EMO='👍 👏 🙏 😊 😀 😍 🤩 🔥 💪 ✅ 👌 🤝 ⏱️ 🚀 💯 ❤️ 🙂 😐 🤔 😕 😞 👎 ⚠️ 💡'.split(' ');
+  $('w_emo').innerHTML=EMO.map(function(e){return '<button type="button" data-e="'+e+'" aria-label="'+e+'">'+e+'</button>'}).join('');
+  function emoOpen(on){$('w_emo').hidden=!on;$('w_emo_b').setAttribute('aria-expanded',String(on))}
+  $('w_emo_b').addEventListener('click',function(e){e.stopPropagation();emoOpen($('w_emo').hidden)});
+  $('w_emo').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();
+    var t=$('w_text'),s=t.selectionStart==null?t.value.length:t.selectionStart,en=t.selectionEnd==null?s:t.selectionEnd,e2=b.dataset.e;
+    if(t.value.length-(en-s)+e2.length>t.maxLength)return;
+    t.setRangeText(e2,s,en,'end');t.focus();t.dispatchEvent(new Event('input'))});
+  document.addEventListener('click',function(e){if(!$('w_emo').hidden&&!e.target.closest('#w_emo'))emoOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('w_emo').hidden){emoOpen(false);$('w_emo_b').focus()}});
   function ferr(k,t,el){$('e_'+k).textContent=t;$('e_'+k).hidden=!t;if(el)el.setAttribute('aria-invalid','true')}
   $('wf').addEventListener('submit',function(e){e.preventDefault();
     var bad=null,r=rating(),txt=$('w_text').value.trim(),nm=$('w_name').value.trim(),em=$('w_email').value.trim();
