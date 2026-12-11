@@ -11,6 +11,7 @@ read: 4
 image: /img/avk-card.webp
 cta: no
 
+<button class="vchip" type="button" id="video" data-yt="Njkb1swA1nY"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span>Відео на 1,5 хв<small>як перенести ціни з аналізу цін у кошторис</small></span></button>
 <h2 id="instrukciya">Покрокова інструкція</h2>
 
 <h3>Крок 1. Додайте два файли</h3>
@@ -64,3 +65,7 @@ cta: no
 
 <p style="margin-top:28px"><a class="btn btn-amber" href="https://app.budprocess.com/analiz-tsin-v-koshtorys">Перенести ціни в кошторис</a></p>
 <p>Ще не робили аналіз цін? Почніть з нього: <a href="/analiz-tsin">аналіз цін для ЄДЕССБ</a> онлайн або під ключ зі спеціалістом.</p>
+
+<!--@after-footer-->
+<dialog class="vdlg" id="vdlg" aria-label="Відео: аналіз цін у кошторис АВК-5"><button class="vx" type="button" id="vdlg_x" aria-label="Закрити"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="vbx" id="vdlg_b"></div></dialog>
+<script>(function(){var d=document.getElementById('vdlg'),b=document.getElementById('vdlg_b');document.getElementById('video').addEventListener('click',function(){b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/Njkb1swA1nY?rel=0" title="Відео: аналіз цін у кошторис АВК-5" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';d.showModal();try{gtag('event','video_open',{page:location.pathname})}catch(x){}});document.getElementById('vdlg_x').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){b.innerHTML=''})})();</script>

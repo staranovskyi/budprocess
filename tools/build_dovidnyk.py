@@ -2,6 +2,11 @@
 
 Шапка, стилі й підвал беруться з analiz-tsin.html, тож дизайн завжди той самий.
 Запуск: py tools/build_dovidnyk.py  (з кореня репозиторію)
+Перевірка без запису: py tools/build_dovidnyk.py --check — код 1, якщо готові сторінки розходяться з тим, що збирається з content/
+(її запускає git-хук .githooks/pre-commit; увімкнути один раз: git config core.hooksPath .githooks).
+ГОТОВІ СТОРІНКИ dovidnyk/*.html, instrukciya.html, kontakty.html РУКАМИ НЕ ПРАВИТИ: правка йде в content/ (або в цей скрипт)
+і збирається. 2026-12-11: з листопада кілька правок робили прямо в готових сторінках, content/ відстав, і збірка відкотила б
+статті; тоді все перенесли назад у content/ і додали перевірку.
 Кожен файл у content/ починається з блоку метаданих (рядки "ключ: значення"), далі порожній рядок, далі тіло статті (HTML).
 """
 import json, re, sys, pathlib, datetime
@@ -119,6 +124,8 @@ ARTICLE_CSS = """
 .idx h3{font-size:17px;font-weight:600;margin:0 0 6px;color:var(--ink)}
 .idx p{font-size:14.5px;color:var(--muted);margin:0}
 .idx .new{display:inline-block;vertical-align:2px;margin-right:8px;padding:2px 8px;border-radius:999px;background:#E6F2EC;color:#1F5E46;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+/* кнопка «відео» під підписом автора і вікно з вертикальним відео (статті 07 і 08; до 2026-12-11 жило лише в готових сторінках) */
+.vchip{display:flex;width:fit-content;align-items:center;gap:12px;margin:0;padding:10px 24px 10px 18px;border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--ink);font:inherit;font-weight:600;font-size:15.5px;cursor:pointer;text-align:left;transition:border-color .13s,box-shadow .13s}.art .vchip+h2{margin-top:24px}.vchip:hover{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}.vchip svg{flex:none;color:var(--amber-dark)}.vchip small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}dialog.vdlg{margin:auto;border:0;padding:0;background:transparent;overflow:visible;width:min(400px,calc((100vh - 130px) * 9 / 16),calc(100vw - 32px))}dialog.vdlg::backdrop{background:rgba(22,35,46,.6)}.vdlg .vbx{aspect-ratio:9/16;background:#16232E;border-radius:14px;overflow:hidden;box-shadow:0 24px 80px rgba(22,35,46,.35)}.vdlg iframe{display:block;width:100%;height:100%;border:0}.vdlg .vx{position:absolute;top:-48px;right:0;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
 """
 
 AUTHOR = {"name": "Станіслав", "role": "засновник BudProcess"}
@@ -176,6 +183,10 @@ GA = BASE[_ga0:_ga1]  # блок GA4: підключення + gtag('config')
 # усі скрипти після футера базової сторінки: плавний скрол і події кліків, випадний список «Онлайн-сервіс», відео за кліком
 # (до 2026-11-10 брався лише останній <script>: після додавання списку й відео перезбирання лишало б сторінки без основного)
 SCRIPTS = BASE[BASE.find("<script>", BASE.find("</footer>")):BASE.rfind("</script>") + 9]
+# подія GA kp_service_link для посилань довідника на послугу запитів КП (#posluga, 2026-11-04; до 2026-12-11 була лише в готових сторінках)
+_H = "var h = a.getAttribute('href') || '';\n"
+assert SCRIPTS.count(_H) == 1
+SCRIPTS = SCRIPTS.replace(_H, _H + "if(h.indexOf('#posluga') > -1){ gtag('event','kp_service_link',{place:'dovidnyk', page: location.pathname}); return; }\n")
 
 
 def parse(path):
@@ -186,6 +197,8 @@ def parse(path):
         k, v = line.split(":", 1)
         meta[k.strip()] = v.strip()
     meta["faq"] = []
+    # блок після футера (вікно з відео і його скрипт): усе після рядка <!--@after-footer--> іде перед </body>
+    body, _, meta["tail"] = body.partition("<!--@after-footer-->")
     # FAQ — блок <!--faq--> ... <!--/faq--> з <details>
     m = re.search(r"<!--faq-->(.*?)<!--/faq-->", body, re.S)
     if m:
@@ -274,7 +287,7 @@ def page(meta, body, others):
 </main>
 {footer()}
 {SCRIPTS}
-</body>
+{meta["tail"].strip() + chr(10) if meta["tail"].strip() else ""}</body>
 </html>
 """
 
@@ -344,8 +357,27 @@ def index(pages):
 """
 
 
+NEW_RE = re.compile(r'<span class="new" data-until="[^"]*">Нове</span>')
+
+
+def check(outputs):
+    """Готові сторінки = збірка з content/? Позначки «Нове» залежать від сьогоднішньої дати — їх не порівнюємо."""
+    bad = []
+    for path, text in outputs:
+        have = path.read_text(encoding="utf-8").replace("\r\n", "\n") if path.exists() else ""
+        if NEW_RE.sub("", have) != NEW_RE.sub("", text):
+            bad.append(path.relative_to(ROOT).as_posix())
+    if bad:
+        print("Готові сторінки довідника розходяться з content/:", *bad, sep="\n  ")
+        print("Правте content/*.html (або tools/build_dovidnyk.py, або шапку/футер в analiz-tsin.html) і запустіть: py tools/build_dovidnyk.py")
+        return 1
+    print("довідник збігається з content/")
+    return 0
+
+
 def main():
-    OUT.mkdir(exist_ok=True)
+    checking = "--check" in sys.argv
+    outputs = []
     allp = [parse(p) for p in sorted(SRC.glob("*.html"))]
     standalone = [(m, b) for m, b in allp if m.get("kind") == "page"]
     pages = [(m, b) for m, b in allp if m.get("kind") != "page"]
@@ -353,13 +385,16 @@ def main():
     metas = [m for m, _ in pages]
     for m, body in pages:
         others = [o for o in metas if o["slug"] != m["slug"]]
-        (OUT / f'{m["slug"]}.html').write_text(page(m, body, others), encoding="utf-8", newline="\n")
-        print("built", m["slug"], "faq:", len(m["faq"]))
+        outputs.append((OUT / f'{m["slug"]}.html', page(m, body, others)))
     for m, body in standalone:
-        (ROOT / f'{m["slug"]}.html').write_text(page(m, body, []), encoding="utf-8", newline="\n")
-        print("built page", m["slug"])
-    (OUT / "index.html").write_text(index(pages), encoding="utf-8", newline="\n")
-    print("built index,", len(pages), "pages")
+        outputs.append((ROOT / f'{m["slug"]}.html', page(m, body, [])))
+    outputs.append((OUT / "index.html", index(pages)))
+    if checking:
+        sys.exit(check(outputs))
+    OUT.mkdir(exist_ok=True)
+    for path, text in outputs:
+        path.write_text(text, encoding="utf-8", newline="\n")
+        print("built", path.relative_to(ROOT).as_posix())
     # sitemap
     sm = ROOT / "sitemap.xml"
     txt = sm.read_text(encoding="utf-8")

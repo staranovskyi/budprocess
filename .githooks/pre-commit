@@ -1,0 +1,6 @@
+#!/bin/sh
+# Готові сторінки довідника мають збиратися з content/ (2026-12-11: правки прямо в dovidnyk/*.html розвели їх з content/,
+# і збірка відкотила б статті). Увімкнути один раз: git config core.hooksPath .githooks
+if command -v py >/dev/null 2>&1; then PY=py; else PY=python; fi
+PYTHONIOENCODING=utf-8 "$PY" tools/build_dovidnyk.py --check || {
+  echo "Коміт зупинено. Обійти лише свідомо: git commit --no-verify"; exit 1; }

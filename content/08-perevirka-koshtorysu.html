@@ -11,6 +11,7 @@ read: 6
 image: /img/review-card.webp
 cta: no
 
+<button class="vchip" type="button" id="video" data-yt="_lYhi1nTdvY"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span>Відеоінструкція<small>як перевірити кошторис онлайн</small></span></button>
 <h2 id="shcho-pereviriaietsia">Що перевіряється</h2>
 <p>Кожен локальний кошторис звіряється з томом свого розділу проєкту: архітектурні роботи з томом АР, вентиляція з томом ОВ, електрика з томом ЕТР. Пояснювальна записка береться для довідки до всіх кошторисів. Сервіс шукає:</p>
 <ul>
@@ -87,3 +88,7 @@ cta: no
 </div>
 
 <p style="margin-top:28px"><a class="btn btn-amber" href="https://app.budprocess.com/perevirka-koshtorysu">Перевірити кошторис</a></p>
+
+<!--@after-footer-->
+<dialog class="vdlg" id="vdlg" aria-label="Відео: як перевірити кошторис онлайн"><button class="vx" type="button" id="vdlg_x" aria-label="Закрити"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="vbx" id="vdlg_b"></div></dialog>
+<script>(function(){var d=document.getElementById('vdlg'),b=document.getElementById('vdlg_b');document.getElementById('video').addEventListener('click',function(){b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/_lYhi1nTdvY?rel=0" title="Відео: як перевірити кошторис онлайн" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';d.showModal();try{gtag('event','video_open',{page:location.pathname})}catch(x){}});document.getElementById('vdlg_x').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){b.innerHTML=''})})();</script>
