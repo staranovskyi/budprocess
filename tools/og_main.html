@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<!-- Шаблон загальної картинки для прев'ю сайту (1200×630). Знімок: python tools/make_og.py <тека лендингу> og_main.html og-image-3.jpg -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root{--ink:#16232E;--paper:#FBFAF6;--amber:#F2B705;--amber-soft:#FFF3D0;--muted:#98A4B0;--line:#E6E3DA;--grid:#EFEDE6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;background:var(--ink);font-family:"IBM Plex Sans",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse 70% 90% at 80% 50%,#000 30%,transparent 75%)}
+.corner{position:absolute;top:0;right:0;width:0;height:0;border-top:150px solid var(--amber);border-left:150px solid transparent}
+.left{position:absolute;left:80px;top:70px;bottom:64px;width:640px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:18px}
+.logo i{width:64px;height:64px;border-radius:16px;background:var(--paper);color:var(--ink);font:700 38px/64px "IBM Plex Sans";text-align:center;font-style:normal}
+.logo b{font-size:44px;font-weight:700;letter-spacing:-.01em}.logo b span{color:var(--amber)}
+h1{margin-top:auto;font-size:60px;line-height:1.04;font-weight:700;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--amber)}
+.tags{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.tags span{font:500 21px/1 "IBM Plex Sans";color:#DCE2E7;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:999px;padding:10px 16px}
+.foot{margin-top:auto;display:flex;align-items:center;gap:18px;font:500 22px/1 "IBM Plex Mono",monospace;color:var(--muted)}
+.foot b{color:#fff;font-weight:600}.foot i{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+/* праворуч — абстрактний аркуш «аналіз цін»: таблиця без вигаданих даних, позначка «перевірено» */
+.stage{position:absolute;right:56px;top:150px;width:400px;height:400px}
+.sheet{position:absolute;width:360px;background:var(--paper);border-radius:18px;padding:26px 24px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.sheet.back{right:0;top:0;height:330px;transform:rotate(6deg);opacity:.5}
+.sheet.front{left:0;top:40px;transform:rotate(-3deg)}
+.hd{display:flex;align-items:center;gap:12px}
+.hd .ic{width:40px;height:48px;border-radius:6px;background:#1F7A4B;position:relative}
+.hd .ic::after{content:"";position:absolute;top:0;right:0;width:12px;height:12px;background:linear-gradient(225deg,var(--paper) 0 50%,rgba(0,0,0,.25) 50% 100%)}
+.hd .ic::before{content:"";position:absolute;left:9px;right:9px;top:18px;height:16px;background:linear-gradient(rgba(255,255,255,.85) 0 3px,transparent 3px 6.5px,rgba(255,255,255,.85) 6.5px 9.5px,transparent 9.5px 13px,rgba(255,255,255,.85) 13px 16px)}
+.hd .t{flex:1}.bar{height:12px;border-radius:999px;background:var(--line)}
+.hd .t .bar:first-child{width:170px;height:14px;background:#C9CDD0}.hd .t .bar+.bar{width:110px;margin-top:9px}
+table{margin-top:22px;width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+td{height:36px;border-top:1px solid var(--line);padding:0 10px;vertical-align:middle}
+tr:first-child td{border-top:0;background:var(--grid);height:30px}
+td+td{border-left:1px solid var(--line)}
+td i{display:block;height:9px;border-radius:999px;background:#DAD6CB}
+td.n{width:58%}td.n i{width:86%}tr:nth-child(3) td.n i{width:70%}tr:nth-child(4) td.n i{width:78%}tr:nth-child(5) td.n i{width:62%}
+td.p i{width:70%;margin-left:auto;background:#C9C3B3}
+tr.hl td{background:var(--amber-soft)}tr.hl td i{background:#E8C766}
+tr:first-child td i{background:#CFCBC0;height:8px}
+.ok{position:absolute;right:-6px;bottom:-22px;width:92px;height:92px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 36px rgba(0,0,0,.35);transform:rotate(-8deg)}
+.ok svg{width:46px;height:46px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="corner"></div>
+<div class="left">
+<div class="logo"><i>B</i><b>Bud<span>Process</span></b></div>
+<h1>Кошторисна та цінова документація <em>для будівництва</em></h1>
+<div class="tags"><span>Аналіз цін для ЄДЕССБ</span><span>Кошториси</span><span>Коди КБП</span></div>
+<div class="foot"><span>Онлайн і під ключ</span><i></i><b>budprocess.com</b></div>
+</div>
+<div class="stage">
+<div class="sheet back"></div>
+<div class="sheet front">
+<div class="hd"><div class="ic"></div><div class="t"><div class="bar"></div><div class="bar"></div></div></div>
+<table>
+<tr><td class="n"><i></i></td><td class="p"><i></i></td></tr>
+<tr><td class="n"><i></i></td><td class="p"><i></i></td></tr>
+<tr class="hl"><td class="n"><i></i></td><td class="p"><i></i></td></tr>
+<tr><td class="n"><i></i></td><td class="p"><i></i></td></tr>
+<tr><td class="n"><i></i></td><td class="p"><i></i></td></tr>
+</table>
+<div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+</div>
+</div>
+</body>
+</html>

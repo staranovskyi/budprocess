@@ -30,9 +30,9 @@ head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="descri
 head = re.sub(r'<meta name="keywords" content="[^"]*">\n', "", head, count=1)
 head = head.replace('href="https://budprocess.com/analiz-tsin">', f'href="{URL}">', 1)
 head = re.sub(r'(<meta property="og:url" content=")[^"]*', r"\g<1>" + URL, head, count=1)
-# своя картинка для прев'ю (tools/make_og_vidguky.py), а не загальна og-image-2.jpg зі сторінки «Аналіз цін»
-assert head.count("https://budprocess.com/og-image-2.jpg") == 2
-head = head.replace("https://budprocess.com/og-image-2.jpg", "https://budprocess.com/og-vidguky.jpg")
+# своя картинка для прев'ю (tools/make_og.py . og_vidguky.html og-vidguky.jpg), а не загальна og-image-3.jpg зі сторінки «Аналіз цін»
+assert head.count("https://budprocess.com/og-image-3.jpg") == 2
+head = head.replace("https://budprocess.com/og-image-3.jpg", "https://budprocess.com/og-vidguky.jpg")
 for prop in ('property="og:title"', 'name="twitter:title"'):
     head = re.sub(r"(<meta " + prop + r' content=")[^"]*', lambda m: m.group(1) + ea(OG), head, count=1)
 for prop in ('property="og:description"', 'name="twitter:description"'):
