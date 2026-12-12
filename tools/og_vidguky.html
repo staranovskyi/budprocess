@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<!-- Шаблон картинки для прев'ю сторінки /vidguky (1200×630). Знімок робить tools/make_og_vidguky.py. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root{--ink:#16232E;--ink2:#1E2E3B;--paper:#FBFAF6;--amber:#F2B705;--amber-soft:#FFF3D0;--muted:#98A4B0;--line:#E6E3DA}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;background:var(--ink);font-family:"IBM Plex Sans",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+/* ледь помітна сітка, як міліметрівка креслення */
+body::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse 70% 90% at 78% 50%,#000 30%,transparent 75%)}
+.corner{position:absolute;top:0;right:0;width:0;height:0;border-top:150px solid var(--amber);border-left:150px solid transparent}
+.left{position:absolute;left:80px;top:70px;bottom:64px;width:560px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:18px}
+.logo i{width:64px;height:64px;border-radius:16px;background:var(--paper);color:var(--ink);font:700 38px/64px "IBM Plex Sans";text-align:center;font-style:normal}
+.logo b{font-size:44px;font-weight:700;letter-spacing:-.01em}.logo b span{color:var(--amber)}
+.kicker{margin-top:auto;align-self:flex-start;font:600 18px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--amber);background:rgba(242,183,5,.12);border:1px solid rgba(242,183,5,.35);border-radius:999px;padding:10px 18px}
+h1{margin-top:22px;font-size:76px;line-height:1.02;font-weight:700;letter-spacing:-.025em}
+p{margin-top:20px;font-size:27px;line-height:1.35;color:var(--muted);white-space:nowrap}
+.url{margin-top:auto;font:500 22px/1 "IBM Plex Mono",monospace;color:var(--muted)}.url b{color:#fff;font-weight:600}
+/* праворуч — дві абстрактні картки відгуків (без вигаданого тексту) */
+.stage{position:absolute;right:70px;top:120px;width:420px;height:400px}
+.card{position:absolute;width:380px;background:var(--paper);border-radius:22px;padding:30px 30px 28px;box-shadow:0 30px 60px rgba(0,0,0,.35),0 2px 0 rgba(255,255,255,.4) inset}
+.card.back{right:0;top:0;transform:rotate(5deg);opacity:.55}
+.card.front{left:0;top:70px;transform:rotate(-3deg)}
+.who{display:flex;align-items:center;gap:16px}
+.av{width:54px;height:54px;border-radius:50%;background:var(--amber-soft);border:2px solid #F3DC9A;display:flex;align-items:center;justify-content:center}
+.av svg{width:28px;height:28px;color:#B98700}
+.bars{flex:1}.bar{height:12px;border-radius:999px;background:var(--line)}
+.bar.name{width:150px;height:14px;background:#C9CDD0}.bar.sub{width:100px;margin-top:10px}
+.text{margin-top:24px;display:grid;gap:12px}.text .bar:nth-child(1){width:100%}.text .bar:nth-child(2){width:92%}.text .bar:nth-child(3){width:97%}.text .bar:nth-child(4){width:60%}
+.pill{margin-top:22px;width:130px;height:28px;border-radius:999px;background:var(--amber-soft);border:1px solid #F3DC9A}
+.quote{position:absolute;left:-34px;top:12px;font:700 170px/1 "IBM Plex Sans";color:var(--amber);transform:rotate(-3deg);text-shadow:0 10px 30px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div class="corner"></div>
+<div class="left">
+<div class="logo"><i>B</i><b>Bud<span>Process</span></b></div>
+<div class="kicker">ВІДГУКИ</div>
+<h1>Що кажуть клієнти</h1>
+<p>про аналіз цін для ЄДЕССБ і кошториси</p>
+<div class="url">budprocess.com/<b>vidguky</b></div>
+</div>
+<div class="stage">
+<div class="card back"><div class="who"><div class="av"></div><div class="bars"><div class="bar name"></div><div class="bar sub"></div></div></div><div class="text"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div></div>
+<div class="card front">
+<div class="who"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><div class="bars"><div class="bar name"></div><div class="bar sub"></div></div></div>
+<div class="text"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+<div class="pill"></div>
+</div>
+<div class="quote">“</div>
+</div>
+</body>
+</html>
