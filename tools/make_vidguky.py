@@ -57,7 +57,6 @@ CSS_PAGE = '''[hidden]{display:none !important}
 .rv-side{position:sticky;top:96px}
 .rv-box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px 22px;box-shadow:var(--shadow)}
 .rv-box .btn{width:100%;margin-top:0;padding:13px 18px;font-size:16px}
-.rv-rules{margin:14px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5;text-align:center}
 .rv-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .rv-chips{display:flex;gap:6px;flex-wrap:wrap}
 .rv-chips button{font:inherit;font-size:14px;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
@@ -120,7 +119,7 @@ CSS_PAGE = '''[hidden]{display:none !important}
 .spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(22,35,46,.25);border-top-color:var(--ink);border-radius:50%;animation:rvspin .8s linear infinite}
 @keyframes rvspin{to{transform:rotate(360deg)}}
 @media(max-width:560px){.rv-two{grid-template-columns:minmax(0,1fr)}.rv-panel{padding:18px 16px}.rv-acts .btn{width:100%}}
-@media(max-width:900px){.rv-grid{grid-template-columns:minmax(0,1fr);gap:20px}.rv-side{position:static}.rv-rules{display:none}}
+@media(max-width:900px){.rv-grid{grid-template-columns:minmax(0,1fr);gap:20px}.rv-side{position:static}}
 @media(max-width:560px){.rv-card{padding:16px}}
 '''
 
@@ -137,7 +136,6 @@ MAIN = '''<main>
 <aside class="rv-side" aria-label="Написати відгук">
 <div class="rv-box">
 <a class="btn btn-amber" id="rv_write" href="#write">Написати відгук</a>
-<p class="rv-rules">Публікуємо після перевірки, зазвичай протягом доби.</p>
 </div>
 </aside>
 
