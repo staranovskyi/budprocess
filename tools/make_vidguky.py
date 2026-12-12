@@ -56,20 +56,7 @@ CSS_PAGE = '''[hidden]{display:none !important}
 .rv-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
 .rv-side{position:sticky;top:96px}
 .rv-box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px 22px;box-shadow:var(--shadow)}
-.rv-avg{display:flex;align-items:center;gap:14px}
-.rv-avg big{font-size:48px;font-weight:600;line-height:1;letter-spacing:-.02em}
-.rv-avg small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
-.rv-stars{position:relative;display:inline-block;color:#DAD5C8;font-size:18px;letter-spacing:2px;line-height:1;white-space:nowrap}
-.rv-stars i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--amber-dark);font-style:normal}
-.rv-avg .rv-stars{font-size:22px}
-.rv-dist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:4px}
-.rv-dist button{width:calc(100% + 12px);display:grid;grid-template-columns:30px 1fr 28px;align-items:center;gap:10px;background:none;border:0;padding:4px 6px;margin:0 -6px;border-radius:8px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-align:left}
-.rv-dist button:hover:not(:disabled),.rv-dist button.on{background:var(--amber-soft)}
-.rv-dist button:disabled{cursor:default;color:var(--muted)}
-.rv-dist button span:last-child{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-.rv-bar{height:8px;border-radius:999px;background:#EEECE6;overflow:hidden}.rv-bar i{display:block;height:100%;background:var(--amber);border-radius:999px}
-#sm_box[hidden]+.btn{margin-top:0 !important}
-.rv-box .btn{width:100%;margin-top:20px;padding:13px 18px;font-size:16px}
+.rv-box .btn{width:100%;margin-top:0;padding:13px 18px;font-size:16px}
 .rv-rules{margin:14px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5;text-align:center}
 .rv-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .rv-chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -122,13 +109,6 @@ CSS_PAGE = '''[hidden]{display:none !important}
 .rv-emo button:hover,.rv-emo button:focus-visible{background:var(--amber-soft)}
 @media(max-width:400px){.rv-emo{grid-template-columns:repeat(6,40px)}}
 .rv-sub{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.45}
-.rv-rate{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.rv-srow{display:flex;gap:2px}
-.rv-srow input{position:absolute;opacity:0;width:1px;height:1px}
-.rv-srow label{font-size:36px;line-height:1;color:#DAD5C8;cursor:pointer;padding:2px;border-radius:8px;transition:color .1s,transform .1s}
-.rv-srow label.on{color:var(--amber-dark)}.rv-srow label:hover{transform:scale(1.08)}
-.rv-srow input:focus-visible+label{outline:3px solid var(--amber);outline-offset:2px}
-.rv-rate .cap{font-size:15px;color:var(--muted)}
 .rv-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .rv-acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .rv-acts .btn{padding:13px 26px;font-size:16px;cursor:pointer;border:0;font-family:inherit}
@@ -139,7 +119,7 @@ CSS_PAGE = '''[hidden]{display:none !important}
 .sr{position:absolute;left:-9999px}
 .spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(22,35,46,.25);border-top-color:var(--ink);border-radius:50%;animation:rvspin .8s linear infinite}
 @keyframes rvspin{to{transform:rotate(360deg)}}
-@media(max-width:560px){.rv-two{grid-template-columns:minmax(0,1fr)}.rv-panel{padding:18px 16px}.rv-acts .btn{width:100%}.rv-srow label{font-size:40px}}
+@media(max-width:560px){.rv-two{grid-template-columns:minmax(0,1fr)}.rv-panel{padding:18px 16px}.rv-acts .btn{width:100%}}
 @media(max-width:900px){.rv-grid{grid-template-columns:minmax(0,1fr);gap:20px}.rv-side{position:static}.rv-rules{display:none}}
 @media(max-width:560px){.rv-card{padding:16px}}
 '''
@@ -154,12 +134,8 @@ MAIN = '''<main>
 <section id="reviews">
 <div class="wrap">
 <div class="rv-grid">
-<aside class="rv-side" aria-label="Підсумок відгуків">
+<aside class="rv-side" aria-label="Написати відгук">
 <div class="rv-box">
-<div id="sm_box" hidden>
-<div class="rv-avg"><big id="sm_avg">—</big><div><span class="rv-stars" id="sm_st" aria-hidden="true">★★★★★<i style="width:0">★★★★★</i></span><small id="sm_n">завантажуємо…</small></div></div>
-<ul class="rv-dist" id="sm_dist" aria-label="Фільтр за оцінкою"></ul>
-</div>
 <a class="btn btn-amber" id="rv_write" href="#write">Написати відгук</a>
 <p class="rv-rules">Публікуємо після перевірки, зазвичай протягом доби.</p>
 </div>
@@ -170,11 +146,6 @@ MAIN = '''<main>
 <h2>Ваш відгук</h2>
 <p class="hint">Розкажіть, що спрацювало, а що варто покращити. Це допомагає іншим і нам.</p>
 <form class="rv-f" id="wf" novalidate>
-<fieldset>
-<legend id="w_rl">Оцінка</legend>
-<div class="rv-rate" role="radiogroup" aria-labelledby="w_rl"><div class="rv-srow" id="w_stars"></div><span class="cap" id="w_cap" aria-live="polite">Оберіть від 1 до 5</span></div>
-<div class="rv-ferr" id="e_rating" hidden></div>
-</fieldset>
 <div><label class="l" for="w_svc">Що ми для вас робили</label><select id="w_svc"></select></div>
 <div>
 <label class="l" for="w_text">Відгук</label>
@@ -199,7 +170,6 @@ MAIN = '''<main>
 </section>
 <div class="rv-tools" id="tools" hidden>
 <div class="rv-chips" id="chips" role="group" aria-label="Послуга"></div>
-<select id="sort" aria-label="Сортування"><option value="new">Спершу нові</option><option value="high">Спершу з високою оцінкою</option><option value="low">Спершу з низькою оцінкою</option></select>
 </div>
 <div class="rv-flt" id="flt" hidden></div>
 <div class="rv-list" id="list" aria-live="polite"><div class="rv-skel"></div><div class="rv-skel"></div></div>
@@ -220,19 +190,9 @@ MAIN = '''<main>
   function plural(n,a,b,c){n=Math.abs(n)%100;var m=n%10;if(n>10&&n<20)return c;if(m>1&&m<5)return b;if(m===1)return a;return c}
   function ga(ev,p){try{if(window.gtag)gtag('event',ev,p||{})}catch(_){}}
   function fmtD(s){var p=String(s||'').slice(0,10).split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:''}
-  function stars(r){return '<span class="rv-stars" role="img" aria-label="Оцінка '+r+' з 5">★★★★★<i style="width:'+(r/5*100)+'%">★★★★★</i></span>'}
   var SVC={codes:'codes',avk:'avk',review:'rev',tender:'rev'}, PAGE=10;
-  var data={items:[],count:0,avg:0,dist:{},services:{}}, F={svc:'',rating:0,sort:'new',shown:PAGE};
+  var data={items:[],count:0,services:{}}, F={svc:'',shown:PAGE};
 
-  var SUMMARY_MIN=10;   // середню і смужки показуємо від 10 відгуків (рішення власника 2026-12-11: при кількох відгуках блок виглядає порожнім)
-  function summary(){
-    $('sm_box').hidden=data.count<SUMMARY_MIN;
-    $('sm_avg').textContent=data.count?data.avg.toFixed(1).replace('.',','):'—';
-    $('sm_st').querySelector('i').style.width=(data.avg/5*100)+'%';
-    $('sm_n').textContent=data.count?data.count+' '+plural(data.count,'відгук','відгуки','відгуків'):'відгуків ще немає';
-    $('sm_dist').innerHTML=[5,4,3,2,1].map(function(k){var n=data.dist[k]||0,p=data.count?n/data.count*100:0;
-      return '<li><button type="button" data-r="'+k+'"'+(n?'':' disabled')+' aria-pressed="'+(F.rating===k)+'" class="'+(F.rating===k?'on':'')+'" aria-label="'+k+' '+plural(k,'зірка','зірки','зірок')+': '+n+'"><span>'+k+' ★</span><span class="rv-bar"><i style="width:'+p+'%"></i></span><span>'+n+'</span></button></li>'}).join('');
-  }
   function chips(){
     var cnt={};data.items.forEach(function(x){if(x.service)cnt[x.service]=(cnt[x.service]||0)+1});
     var keys=Object.keys(cnt);
@@ -241,8 +201,7 @@ MAIN = '''<main>
     $('chips').innerHTML=keys.length>1?all.map(function(c){return '<button type="button" data-s="'+c[0]+'" aria-pressed="'+(F.svc===c[0])+'">'+esc(c[1])+(c[0]?' · '+cnt[c[0]]:'')+'</button>'}).join(''):'';
   }
   function filtered(){
-    var it=data.items.filter(function(x){return (!F.svc||x.service===F.svc)&&(!F.rating||x.rating===F.rating)});
-    if(F.sort!=='new')it=it.slice().sort(function(a,b){return (F.sort==='high'?b.rating-a.rating:a.rating-b.rating)||(b.date>a.date?1:-1)});
+    var it=data.items.filter(function(x){return !F.svc||x.service===F.svc});
     return it;
   }
   function card(x){
@@ -250,13 +209,12 @@ MAIN = '''<main>
     return '<article class="rv-card"><div class="rv-who"><span class="rv-av" aria-hidden="true">'+esc(ini)+'</span><div><b>'+esc(x.name)+'</b>'
       
       +(x.role?'<small>'+esc(x.role)+'</small>':'')+'</div></div>'
-      +'<div class="rv-meta">'+stars(x.rating)+'<time datetime="'+esc(x.date)+'">'+fmtD(x.date)+'</time>'+(x.service?'<span class="rv-svc '+(SVC[x.service]||'')+'">'+esc(x.service_name)+'</span>':'')+'</div>'
+      +'<div class="rv-meta"><time datetime="'+esc(x.date)+'">'+fmtD(x.date)+'</time>'+(x.service?'<span class="rv-svc '+(SVC[x.service]||'')+'">'+esc(x.service_name)+'</span>':'')+'</div>'
       +'<p class="rv-txt'+(long?' clamp':'')+'">'+esc(x.text)+'</p>'+(long?'<button class="rv-link rv-more" type="button" aria-expanded="false">Читати повністю</button>':'')
       +(x.reply?'<div class="rv-reply"><b>Відповідь BudProcess</b><small>'+fmtD(x.reply_ts)+'</small><p>'+esc(x.reply)+'</p></div>':'')+'</article>';
   }
   function list(){
     var it=filtered(), fl=[];
-    if(F.rating)fl.push(F.rating+' '+plural(F.rating,'зірка','зірки','зірок'));
     if(F.svc)fl.push(data.services[F.svc]||F.svc);
     $('flt').hidden=!fl.length; $('flt').innerHTML=fl.length?'Показано '+it.length+' з '+data.count+': '+esc(fl.join(', '))+' · <button class="rv-link" type="button" data-reset="1">скинути фільтр</button>':'';
     if(!data.count){$('list').innerHTML='<div class="rv-empty"><b>Відгуків ще немає</b>Будьте першим, хто розповість про свій досвід.</div>';$('more').hidden=true;return}
@@ -266,37 +224,28 @@ MAIN = '''<main>
   }
   document.addEventListener('click',function(e){
     var t=e.target;
-    var d=t.closest('#sm_dist button'); if(d){var r=+d.dataset.r;F.rating=F.rating===r?0:r;F.shown=PAGE;summary();list();return}
     var c=t.closest('#chips button'); if(c){F.svc=c.dataset.s;F.shown=PAGE;chips();list();return}
-    if(t.closest('[data-reset]')){F.svc='';F.rating=0;F.shown=PAGE;summary();chips();list();return}
+    if(t.closest('[data-reset]')){F.svc='';F.shown=PAGE;chips();list();return}
     var mo=t.closest('.rv-more'); if(mo){var p=mo.previousElementSibling,cl=p.classList.toggle('clamp');mo.textContent=cl?'Читати повністю':'Згорнути';mo.setAttribute('aria-expanded',String(!cl))}
   });
-  $('sort').addEventListener('change',function(){F.sort=this.value;F.shown=PAGE;list()});
   $('more').addEventListener('click',function(){F.shown+=PAGE;list()});
   /* ---------- форма ---------- */
-  var CAP=['','Дуже погано','Погано','Нормально','Добре','Чудово'], DRAFT='bp_rv_draft', opened=0, lim={text_min:20,text_max:2000};
+  var DRAFT='bp_rv_draft', opened=0, lim={text_min:20,text_max:2000};
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(_){return null}}
-  (function(){var h='';for(var i=1;i<=5;i++)h+='<input type="radio" name="rating" id="r'+i+'" value="'+i+'"><label for="r'+i+'" data-v="'+i+'" title="'+CAP[i]+'"><span aria-hidden="true">★</span><span class="sr">'+i+' з 5, '+CAP[i]+'</span></label>';$('w_stars').innerHTML=h})();
-  function paint(v){document.querySelectorAll('#w_stars label').forEach(function(l){l.classList.toggle('on',+l.dataset.v<=v)});$('w_cap').textContent=v?CAP[v]:'Оберіть від 1 до 5'}
-  function rating(){var r=document.querySelector('#w_stars input:checked');return r?+r.value:0}
-  function setRating(v){var r=$('r'+v);if(r)r.checked=true;paint(v)}
   function count(){var n=$('w_text').value.trim().length,min=lim.text_min;$('w_cnt').textContent=n+' / '+lim.text_max+(n&&n<min?' · ще '+(min-n)+' '+plural(min-n,'символ','символи','символів'):'');$('w_cnt').classList.toggle('low',!!n&&n<min)}
-  function saveDraft(){ls(DRAFT,JSON.stringify({r:rating(),s:$('w_svc').value,t:$('w_text').value,n:$('w_name').value,o:$('w_role').value,e:$('w_email').value}))}
+  function saveDraft(){ls(DRAFT,JSON.stringify({s:$('w_svc').value,t:$('w_text').value,n:$('w_name').value,o:$('w_role').value,e:$('w_email').value}))}
   function fillSvc(){var sv=data.services||{};$('w_svc').innerHTML='<option value="" disabled selected hidden>Оберіть</option>'+Object.keys(sv).filter(function(k){return k}).concat(['']).map(function(k){return '<option value="'+k+'">'+esc(sv[k]||'Інше')+'</option>'}).join('')}
   function openWrite(){
     ga('review_write_open',{});
     $('thanks').hidden=true; $('write').hidden=false; if(!opened)opened=Date.now();
     var d=null;try{d=JSON.parse(ls(DRAFT)||'null')}catch(_){}
-    if(d&&!$('w_text').value){setRating(d.r||0);if(d.s!=null&&$('w_svc').querySelector('option[value="'+d.s+'"]'))$('w_svc').value=d.s;$('w_text').value=d.t||'';$('w_name').value=d.n||'';$('w_role').value=d.o||'';$('w_email').value=d.e||''}
+    if(d&&!$('w_text').value){if(d.s!=null&&$('w_svc').querySelector('option[value="'+d.s+'"]'))$('w_svc').value=d.s;$('w_text').value=d.t||'';$('w_name').value=d.n||'';$('w_role').value=d.o||'';$('w_email').value=d.e||''}
     count(); $('write').scrollIntoView({behavior:'smooth',block:'start'});
-    setTimeout(function(){(document.querySelector('#w_stars input:checked')||$('r5')).focus({preventScroll:true})},400);
+    setTimeout(function(){$('w_text').focus({preventScroll:true})},400);
   }
   function closeWrite(){$('write').hidden=true;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}}
   $('rv_write').addEventListener('click',function(e){e.preventDefault();openWrite()});
   $('w_x').addEventListener('click',closeWrite);
-  $('w_stars').addEventListener('mouseover',function(e){var l=e.target.closest('label');if(l)paint(+l.dataset.v)});
-  $('w_stars').addEventListener('mouseleave',function(){paint(rating())});
-  $('w_stars').addEventListener('change',function(){paint(rating());$('e_rating').hidden=true;saveDraft()});
   $('w_text').addEventListener('input',function(){count();if(this.value.trim().length>=lim.text_min){$('e_text').hidden=true;this.removeAttribute('aria-invalid')}saveDraft()});
   $('w_name').addEventListener('input',function(){if(this.value.trim().length>=2){$('e_name').hidden=true;this.removeAttribute('aria-invalid')}saveDraft()});
   $('w_email').addEventListener('input',function(){$('e_email').hidden=true;this.removeAttribute('aria-invalid');saveDraft()});
@@ -313,24 +262,23 @@ MAIN = '''<main>
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('w_emo').hidden){emoOpen(false);$('w_emo_b').focus()}});
   function ferr(k,t,el){$('e_'+k).textContent=t;$('e_'+k).hidden=!t;if(el)el.setAttribute('aria-invalid','true')}
   $('wf').addEventListener('submit',function(e){e.preventDefault();
-    var bad=null,r=rating(),txt=$('w_text').value.trim(),nm=$('w_name').value.trim(),em=$('w_email').value.trim();
+    var bad=null,txt=$('w_text').value.trim(),nm=$('w_name').value.trim(),em=$('w_email').value.trim();
     $('e_form').hidden=true;
-    if(!r){ferr('rating','Оберіть оцінку: від 1 до 5 зірок.');bad=bad||$('r5')}
     if(txt.length<lim.text_min){ferr('text',txt?'Додайте ще кілька слів: від '+lim.text_min+' символів.':'Напишіть кілька слів про свій досвід.',$('w_text'));bad=bad||$('w_text')}
     if(nm.length<2){ferr('name','Вкажіть ім’я, яким підписати відгук.',$('w_name'));bad=bad||$('w_name')}
     if(em&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$/.test(em)){ferr('email','Перевірте пошту або залиште поле порожнім.',$('w_email'));bad=bad||$('w_email')}
     if(bad){bad.focus();return}
-    var fd=new FormData();fd.append('rating',r);fd.append('text',txt);fd.append('name',nm);fd.append('role',$('w_role').value.trim());
+    var fd=new FormData();fd.append('text',txt);fd.append('name',nm);fd.append('role',$('w_role').value.trim());
     fd.append('service',$('w_svc').value||'');fd.append('email',em);fd.append('website',$('w_site').value);fd.append('t',Date.now()-opened);
     var b=$('w_go');b.disabled=true;b.innerHTML='<span class="spin" aria-hidden="true"></span>Надсилаємо…';
     fetch(API+'/price-analysis/reviews',{method:'POST',body:fd}).then(function(x){return x.json().catch(function(){return {}}).then(function(j){if(!x.ok)throw new Error(typeof j.detail==='string'?j.detail:'Не вдалося надіслати. Спробуйте за хвилину.');return j})})
-      .then(function(){ls(DRAFT,null);$('wf').reset();setRating(0);count();opened=0;b.disabled=false;b.textContent='Надіслати відгук';
+      .then(function(){ls(DRAFT,null);$('wf').reset();count();opened=0;b.disabled=false;b.textContent='Надіслати відгук';
         $('write').hidden=true;$('thanks').hidden=false;$('thanks').focus({preventScroll:true});$('thanks').scrollIntoView({behavior:'smooth',block:'start'});
-        ga('review_submit',{rating:r,service:fd.get('service')||'other'})})
+        ga('review_submit',{service:fd.get('service')||'other'})})
       .catch(function(err){b.disabled=false;b.textContent='Надіслати відгук';ferr('form',err.message||'Не вдалося надіслати. Перевірте з’єднання.')});
   });
-  fetch(API+'/price-analysis/reviews').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){data=j;if(j.limits)lim=j.limits;fillSvc();summary();chips();list()})
-    .catch(function(){$('sm_n').textContent='';$('list').innerHTML='<div class="rv-empty"><b>Не вдалося завантажити відгуки</b>Оновіть сторінку за хвилину.</div>'})
+  fetch(API+'/price-analysis/reviews').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){data=j;if(j.limits)lim=j.limits;fillSvc();chips();list()})
+    .catch(function(){$('list').innerHTML='<div class="rv-empty"><b>Не вдалося завантажити відгуки</b>Оновіть сторінку за хвилину.</div>'})
     .then(function(){if(location.hash==='#write')openWrite()});
 })();
 </script>'''
