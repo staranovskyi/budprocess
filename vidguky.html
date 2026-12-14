@@ -368,7 +368,7 @@ details p a:hover{color:var(--ink)}
 }
 </script>
 <!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LT3V3W7FC"></script>
+<script>/* GA лише на budprocess.com і app.budprocess.com: локальні стенди й localhost статистику не псують */if(/(^|\.)budprocess\.com$/.test(location.hostname)){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2LT3V3W7FC';document.head.appendChild(s)}</script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
