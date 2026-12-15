@@ -12,12 +12,12 @@ body{position:relative;background:var(--ink);font-family:"IBM Plex Sans",sans-se
 /* ледь помітна сітка, як міліметрівка креслення */
 body::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse 70% 90% at 78% 50%,#000 30%,transparent 75%)}
 .corner{position:absolute;top:0;right:0;width:0;height:0;border-top:150px solid var(--amber);border-left:150px solid transparent}
-.left{position:absolute;left:80px;top:70px;bottom:64px;width:560px;display:flex;flex-direction:column}
+.left{position:absolute;left:80px;top:70px;bottom:64px;width:610px;display:flex;flex-direction:column}
 .logo{display:flex;align-items:center;gap:18px}
 .logo i{width:64px;height:64px;border-radius:16px;background:var(--paper);color:var(--ink);font:700 38px/64px "IBM Plex Sans";text-align:center;font-style:normal}
 .logo b{font-size:44px;font-weight:700;letter-spacing:-.01em}.logo b span{color:var(--amber)}
 .kicker{margin-top:auto;align-self:flex-start;font:600 18px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--amber);background:rgba(242,183,5,.12);border:1px solid rgba(242,183,5,.35);border-radius:999px;padding:10px 18px}
-h1{margin-top:22px;font-size:76px;line-height:1.02;font-weight:700;letter-spacing:-.025em}
+h1{margin-top:22px;font-size:64px;line-height:1.02;font-weight:700;letter-spacing:-.025em}
 p{margin-top:20px;font-size:27px;line-height:1.35;color:var(--muted);white-space:nowrap}
 .url{margin-top:auto;font:500 22px/1 "IBM Plex Mono",monospace;color:var(--muted)}.url b{color:#fff;font-weight:600}
 /* праворуч — дві абстрактні картки відгуків (без вигаданого тексту) */
@@ -40,7 +40,7 @@ p{margin-top:20px;font-size:27px;line-height:1.35;color:var(--muted);white-space
 <div class="left">
 <div class="logo"><i>B</i><b>Bud<span>Process</span></b></div>
 <div class="kicker">ВІДГУКИ</div>
-<h1>Що кажуть клієнти</h1>
+<h1>Що кажуть клієнти<br>та партнери</h1>
 <p>про аналіз цін для ЄДЕССБ і кошториси</p>
 <div class="url">budprocess.com/<b>vidguky</b></div>
 </div>
