@@ -123,6 +123,7 @@ ARTICLE_CSS = """
 .idx a>div{padding:18px 22px 22px}
 .idx h3{font-size:17px;font-weight:600;margin:0 0 6px;color:var(--ink)}
 .idx p{font-size:14.5px;color:var(--muted);margin:0}
+.dv-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.art .dv-nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none;transition:border-color .13s ease}.art .dv-nav a:hover{border-color:var(--amber)}.dv-nav span{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);font-weight:500}.art .dv-g{padding:0;margin:0;scroll-margin-top:90px}.art .dv-g>h2{margin:52px 0 6px}.art .dv-nav+.dv-g>h2{margin-top:32px}.dv-g>p{color:var(--muted);margin:0 0 14px;font-size:16px}
 .idx .new{display:inline-block;vertical-align:2px;margin-right:8px;padding:2px 8px;border-radius:999px;background:#E6F2EC;color:#1F5E46;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.02em}
 /* кнопка «відео» під підписом автора і вікно з вертикальним відео (статті 07 і 08; до 2026-12-11 жило лише в готових сторінках) */
 .vchip{display:flex;width:fit-content;align-items:center;gap:12px;margin:0;padding:10px 24px 10px 18px;border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--ink);font:inherit;font-weight:600;font-size:15.5px;cursor:pointer;text-align:left;transition:border-color .13s,box-shadow .13s}.art .vchip+h2{margin-top:24px}.vchip:hover{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}.vchip svg{flex:none;color:var(--amber-dark)}.vchip small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}dialog.vdlg{margin:auto;border:0;padding:0;background:transparent;overflow:visible;width:min(400px,calc((100vh - 130px) * 9 / 16),calc(100vw - 32px))}dialog.vdlg::backdrop{background:rgba(22,35,46,.6)}.vdlg .vbx{aspect-ratio:9/16;background:#16232E;border-radius:14px;overflow:hidden;box-shadow:0 24px 80px rgba(22,35,46,.35)}.vdlg iframe{display:block;width:100%;height:100%;border:0}.vdlg .vx{position:absolute;top:-48px;right:0;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -301,15 +302,35 @@ def new_badge(m):
     return f'<span class="new" data-until="{until.isoformat()}">Нове</span>' if datetime.date.today() < until else ""
 
 
+# Теми довідника (рішення власника 2026-12-16): у front-matter статті `topic:`, без нього — analiz.
+TOPICS = [
+    ("analiz", "Аналіз цін і ЄДЕССБ",
+     "Від ранжування матеріалів до трьох обмінних файлів: джерела цін, комерційні пропозиції, коди КБП і завантаження в портал."),
+    ("koshtorysy", "Кошториси",
+     "Як перенести ціни з аналізу цін у кошторис АВК-5 і звірити кошторис з проєктною документацією."),
+    ("tendery", "Тендери",
+     "Правила постанови 1512 для договірної ціни і що перевірити в кошторисі перед поданням тендерної пропозиції."),
+]
+
+
+def card(m):
+    return (f'<a href="/dovidnyk/{m["slug"]}">'
+            + (f'<img src="{m["image"]}" alt="" loading="lazy">' if m.get("image") else '<span class="noimg"></span>')
+            + f'<div><h3>{new_badge(m)}{m.get("card_title", m["h1"])}</h3><p>{m.get("card", m["lead"])}</p></div></a>')
+
+
 def index(pages):
+    metas = [m for m, _ in pages]
+    names = {k: n for k, n, _ in TOPICS}
+    groups = [(k, n, d, [m for m in metas if m.get("topic", "analiz") == k]) for k, n, d in TOPICS]
+    groups = [g for g in groups if g[3]]
+    nav = "".join(f'<a href="#{k}">{n} <span>{len(ms)}</span></a>' for k, n, _, ms in groups)
     cards = "".join(
-        f'<a href="/dovidnyk/{m["slug"]}">'
-        + (f'<img src="{m["image"]}" alt="" loading="lazy">' if m.get("image") else '<span class="noimg"></span>')
-        + f'<div><h3>{new_badge(m)}{m.get("card_title", m["h1"])}</h3><p>{m.get("card", m["lead"])}</p></div></a>'
-        for m, _ in pages)
+        f'<section class="dv-g" id="{k}"><h2>{n}</h2><p>{d}</p><div class="idx">{"".join(card(m) for m in ms)}</div></section>'
+        for k, n, d, ms in groups)
     url = SITE + "/dovidnyk/"
-    title = "Довідник з аналізу цін і ЄДЕССБ"
-    desc = "Аналіз цін для ЄДЕССБ крок за кроком: підбір джерел і цінових пропозицій, коди КБП, ранжування 60/30/10, обмінні файли та їх завантаження в ЄДЕССБ."
+    title = "Довідник: аналіз цін, ЄДЕССБ, кошториси і тендери"
+    desc = "Практичні статті про аналіз цін і обмінні файли ЄДЕССБ, коди КБП, кошториси АВК-5, постанову 1512 і перевірку договірної ціни перед тендером."
     return f"""<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -343,9 +364,10 @@ def index(pages):
 <div class="wrap">
 <article class="art" style="max-width:980px">
 <div class="crumbs"><a href="/">Головна</a> → Довідник</div>
-<h1>Довідник: аналіз цін для ЄДЕССБ</h1>
-<p class="lead">Аналіз цін — фактично це процес підбору джерел і цінових пропозицій, кодів КБП, формування обмінних файлів і завантаження їх у ЄДЕССБ. У довіднику розібрано кожен із цих кроків: що потрібно, звідки брати дані і де найчастіше помиляються.</p>
-<div class="idx">{cards}</div>
+<h1>Довідник: аналіз цін, кошториси і тендери</h1>
+<p class="lead">Розбори для тих, хто готує кошторисну документацію і тендерні пропозиції на бюджетних об'єктах. Як зробити аналіз цін і подати його в ЄДЕССБ, як перенести ціни в кошторис і звірити його з проєктом, що перевірити в договірній ціні перед тендером. Що вимагають правила, звідки брати дані і де найчастіше помиляються.</p>
+<nav class="dv-nav" aria-label="Теми довідника">{nav}</nav>
+{cards}
 <script>(function(){{var d=new Date().toISOString().slice(0,10);document.querySelectorAll('.idx .new').forEach(function(s){{if(s.dataset.until<=d)s.remove()}})}})();</script>
 </article>
 </div>
