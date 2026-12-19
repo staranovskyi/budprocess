@@ -147,6 +147,13 @@ CTA = """<div class="cta-box">
 MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"]
 
 
+def no_price(text):
+    """Речення з ціною («Від 500 грн.») у розмітку для пошуковиків не йдуть (рішення власника 2026-12-19: ціна змінюється,
+    а Google показує її з розмітки довго); на сторінці текст лишається як є."""
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    keep = [x for x in parts if not re.search(r"\d[\d\s\u00a0]*\s*грн", x)]
+    return " ".join(keep) or text
+
 def human(iso):
     y, m, d = iso.split("-")
     return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
@@ -231,7 +238,7 @@ def page(meta, body, others):
                                           "email": "budprocess@gmail.com", "sameAs": ["https://t.me/BudProcess"]}}
     if meta.get("faq"):   # питання з блоку <!--faq--> — і для пошуковиків (розмітка FAQPage), 2026-10-29
         ld["@graph"].append({"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": unescape(q), "acceptedAnswer": {"@type": "Answer", "text": unescape(a)}} for q, a in meta["faq"]]})
+            {"@type": "Question", "name": unescape(q), "acceptedAnswer": {"@type": "Answer", "text": no_price(unescape(a))}} for q, a in meta["faq"]]})
     more = "".join(f'<li><a href="/dovidnyk/{o["slug"]}">{o["h1"]}</a></li>' for o in others)
     byline = "" if meta.get("byline") == "no" else f'''<div class="meta"><img class="ava" src="/img/author.webp" width="28" height="28" alt="">{AUTHOR["name"]} · Оновлено {human(meta.get("updated", meta.get("date", "2026-10-15")))} · {meta.get("read", "7")} хв читання</div>'''
     more_block = "" if standalone else f'<div class="more"><h2>Ще в довіднику</h2><ul>{more}</ul></div>'
