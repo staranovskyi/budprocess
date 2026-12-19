@@ -285,17 +285,68 @@ details p a:hover{color:var(--ink)}
 <meta name="twitter:image" content="https://budprocess.com/og-image-3.jpg">
 <script type="application/ld+json">
 {
-"@context": "https://schema.org",
-"@type": "Service",
-"name": "Аналіз цін та комерційні пропозиції на матеріальні ресурси",
-"url": "https://budprocess.com/analiz-tsin",
-"provider": { "@type": "ProfessionalService", "name": "BudProcess", "url": "https://budprocess.com/", "telephone": "+380663914479" },
-"areaServed": { "@type": "Country", "name": "Україна" },
-"description": "Підготовка даних для звіту з аналізу цін на матеріальні ресурси за Настановою № 591: перелік матеріалів для комерційних пропозицій, зведення цін, завантаження в ЄДЕССБ.",
-"offers": [
-  { "@type": "Offer", "name": "Онлайн-сервіс аналізу цін", "url": "https://app.budprocess.com/analiz-tsin", "priceCurrency": "UAH", "price": "8", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "8", "priceCurrency": "UAH", "unitText": "рядок аналізу цін" } },
-  { "@type": "Offer", "name": "Аналіз цін під ключ", "url": "https://budprocess.com/analiz-tsin#contact", "priceCurrency": "UAH", "price": "4000", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "4000", "priceCurrency": "UAH" } }
-]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://budprocess.com/analiz-tsin#service",
+      "name": "Аналіз цін на матеріальні ресурси для ЄДЕССБ",
+      "serviceType": "Аналіз цін на матеріальні ресурси",
+      "url": "https://budprocess.com/analiz-tsin",
+      "description": "Підготовка звіту з аналізу цін на матеріальні ресурси за Настановою № 591: ранжування 60/30/10, коди КБП, джерела цін і комерційні пропозиції, три обмінні файли для ЄДЕССБ. Самостійно в онлайн-сервісі або під ключ зі спеціалістом.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://budprocess.com/#org",
+        "name": "BudProcess",
+        "url": "https://budprocess.com/",
+        "telephone": "+380663914479",
+        "email": "budprocess@gmail.com"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Україна"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Кошторисники, підрядники і замовники, які подають звіт у ЄДЕССБ"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Способи отримати звіт з аналізу цін",
+        "itemListElement": [
+          {
+            "@type": "Service",
+            "name": "Онлайн-сервіс аналізу цін",
+            "url": "https://app.budprocess.com/analiz-tsin",
+            "description": "Завантажуєте підсумкову відомість ресурсів (ПВР або РЛМТ), за кілька годин отримуєте коди КБП, джерела цін і три обмінні файли для ЄДЕССБ: аналіз цін, протокол погодження, кошторисна вартість. Свої комерційні пропозиції можна додати як джерела."
+          },
+          {
+            "@type": "Service",
+            "name": "Аналіз цін під ключ",
+            "url": "https://budprocess.com/analiz-tsin#contact",
+            "description": "Надсилаєте кошторис у будь-якому форматі. Ми працюємо з постачальниками, зводимо ціни й за дорученням завантажуємо звіт у ЄДЕССБ. Комплект перевіряє сертифікований інженер-кошторисник."
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://budprocess.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Аналіз цін",
+          "item": "https://budprocess.com/analiz-tsin"
+        }
+      ]
+    }
+  ]
 }
 </script>
 <!-- Google Analytics 4 -->

@@ -219,25 +219,113 @@ details p{padding:0 22px 18px;color:var(--muted,#5E6B76);font-size:15.5px;max-wi
 <meta name="twitter:image" content="https://budprocess.com/og-image-3.jpg">
 <script type="application/ld+json">
 {
-"@context": "https://schema.org",
-"@type": "ProfessionalService",
-"name": "BudProcess",
-"url": "https://budprocess.com/",
-"image": "https://budprocess.com/og-image-3.jpg",
-"description": "Кошторисна та цінова документація для будівництва: аналіз цін на матеріальні ресурси для ЄДЕССБ, складання та перевірка кошторисів.",
-"telephone": "+380663914479",
-"areaServed": { "@type": "Country", "name": "Україна" },
-"availableLanguage": ["uk"],
-"address": { "@type": "PostalAddress", "addressCountry": "UA" },
-"makesOffer": [
- { "@type": "Offer", "url": "https://app.budprocess.com/analiz-tsin", "priceCurrency": "UAH", "price": "8",
-   "priceSpecification": { "@type": "UnitPriceSpecification", "price": "8", "priceCurrency": "UAH", "unitText": "рядок відомості ресурсів" },
-   "itemOffered": { "@type": "Service", "name": "Онлайн-сервіс аналізу цін для ЄДЕССБ" } },
- { "@type": "Offer", "url": "https://budprocess.com/analiz-tsin", "priceCurrency": "UAH", "price": "4000",
-   "itemOffered": { "@type": "Service", "name": "Аналіз цін та комерційні пропозиції на матеріальні ресурси" } },
- { "@type": "Offer", "url": "https://budprocess.com/koshtorysy", "priceCurrency": "UAH", "price": "2000",
-   "itemOffered": { "@type": "Service", "name": "Складання та перевірка кошторисів" } }
-]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://budprocess.com/#org",
+      "name": "BudProcess",
+      "url": "https://budprocess.com/",
+      "logo": "https://budprocess.com/icon-512.png",
+      "image": "https://budprocess.com/og-image-3.jpg",
+      "description": "Кошторисна та цінова документація для будівництва: аналіз цін на матеріальні ресурси для ЄДЕССБ, коди КБП, складання та перевірка кошторисів. Працюємо дистанційно по всій Україні.",
+      "telephone": "+380663914479",
+      "email": "budprocess@gmail.com",
+      "sameAs": [
+        "https://t.me/BudProcess"
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "Україна"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+380663914479",
+        "email": "budprocess@gmail.com",
+        "areaServed": "UA",
+        "availableLanguage": "uk"
+      },
+      "knowsAbout": [
+        "Аналіз цін на матеріальні ресурси",
+        "ЄДЕССБ",
+        "Коди КБП",
+        "Ранжування 60/30/10",
+        "Кошторисна документація",
+        "Перевірка кошторисів"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Послуги BudProcess",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Під ключ",
+            "itemListElement": [
+              {
+                "@type": "Service",
+                "name": "Аналіз цін на матеріальні ресурси для ЄДЕССБ під ключ",
+                "url": "https://budprocess.com/analiz-tsin",
+                "description": "Комплект звіту з аналізу цін готує наш спеціаліст: перелік для комерційних пропозицій, робота з постачальниками, зведення цін, завантаження в ЄДЕССБ за дорученням."
+              },
+              {
+                "@type": "Service",
+                "name": "Складання та перевірка кошторисів",
+                "url": "https://budprocess.com/koshtorysy",
+                "description": "Локальні, об'єктні кошториси та зведений кошторисний розрахунок за відомістю обсягів робіт. Перевірка готових кошторисів на обсяги, норми й розцінки."
+              }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Онлайн-сервіс",
+            "itemListElement": [
+              {
+                "@type": "Service",
+                "name": "Аналіз цін для ЄДЕССБ онлайн",
+                "url": "https://app.budprocess.com/analiz-tsin",
+                "description": "Коди КБП, джерела цін і три обмінні файли для ЄДЕССБ за відомістю ресурсів."
+              },
+              {
+                "@type": "Service",
+                "name": "Коди КБП",
+                "url": "https://app.budprocess.com/kody-kbp",
+                "description": "Коди КБП для позицій відомості ресурсів і обмінний файл для ЄДЕССБ."
+              },
+              {
+                "@type": "Service",
+                "name": "Аналіз цін в кошторис",
+                "url": "https://app.budprocess.com/analiz-tsin-v-koshtorys",
+                "description": "Ціни з аналізу цін у файл кошторису АВК-5."
+              },
+              {
+                "@type": "Service",
+                "name": "Перевірка кошторису",
+                "url": "https://app.budprocess.com/perevirka-koshtorysu",
+                "description": "Звірка кошторису з проєктною документацією."
+              },
+              {
+                "@type": "Service",
+                "name": "Перевірка договірної ціни",
+                "url": "https://app.budprocess.com/perevirka-dohovirnoi-tsiny",
+                "description": "Звірка кошторису з тендерною документацією."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://budprocess.com/#website",
+      "name": "BudProcess",
+      "url": "https://budprocess.com/",
+      "inLanguage": "uk",
+      "publisher": {
+        "@id": "https://budprocess.com/#org"
+      }
+    }
+  ]
 }
 </script>
 <!-- Google Analytics 4 -->
