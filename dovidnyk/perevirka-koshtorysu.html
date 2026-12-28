@@ -717,6 +717,24 @@ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();va
 document.addEventListener('click',function(e){if(!w.contains(e.target)){w.classList.remove('open');b.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){w.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();</script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vid');if(!b||b.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title='Відеоінструкція BudProcess';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f);try{gtag('event','video_play',{page:location.pathname})}catch(x){}});</script>
+<script>
+(function(){
+var hs = [].slice.call(document.querySelectorAll('article.art h2')), seen = {};
+if(!hs.length || !('IntersectionObserver' in window)) return;
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+  if(!e.isIntersecting) return;
+  var i = hs.indexOf(e.target);
+  setTimeout(function(){
+    if(seen[i] || document.hidden) return;
+    var top = hs[i].getBoundingClientRect().top, end = hs[i+1] ? hs[i+1].getBoundingClientRect().top : Infinity;
+    if(top > innerHeight || end < 90) return;
+    seen[i] = 1; io.unobserve(hs[i]);
+    if(typeof gtag === 'function') gtag('event','guide_section',{section: ('0' + (i+1)).slice(-2) + ' ' + hs[i].id, page: location.pathname});
+  }, 1500);
+}); });
+hs.forEach(function(h){ if(h.id) io.observe(h); });
+})();
+</script>
 <dialog class="vdlg wide" id="vdlg" aria-label="Відео: як перевірити кошторис онлайн"><button class="vx" type="button" id="vdlg_x" aria-label="Закрити"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="vbx" id="vdlg_b"></div></dialog>
 <script>(function(){var d=document.getElementById('vdlg'),b=document.getElementById('vdlg_b');document.getElementById('video').addEventListener('click',function(){b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/rtSAF3rqQCg?rel=0" title="Відео: як перевірити кошторис онлайн" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';d.showModal();try{gtag('event','video_open',{page:location.pathname})}catch(x){}});document.getElementById('vdlg_x').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){b.innerHTML=''})})();</script>
 </body>

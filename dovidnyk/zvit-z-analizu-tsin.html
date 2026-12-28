@@ -726,5 +726,23 @@ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();va
 document.addEventListener('click',function(e){if(!w.contains(e.target)){w.classList.remove('open');b.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){w.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();</script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vid');if(!b||b.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title='Відеоінструкція BudProcess';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f);try{gtag('event','video_play',{page:location.pathname})}catch(x){}});</script>
+<script>
+(function(){
+var hs = [].slice.call(document.querySelectorAll('article.art h2')), seen = {};
+if(!hs.length || !('IntersectionObserver' in window)) return;
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+  if(!e.isIntersecting) return;
+  var i = hs.indexOf(e.target);
+  setTimeout(function(){
+    if(seen[i] || document.hidden) return;
+    var top = hs[i].getBoundingClientRect().top, end = hs[i+1] ? hs[i+1].getBoundingClientRect().top : Infinity;
+    if(top > innerHeight || end < 90) return;
+    seen[i] = 1; io.unobserve(hs[i]);
+    if(typeof gtag === 'function') gtag('event','guide_section',{section: ('0' + (i+1)).slice(-2) + ' ' + hs[i].id, page: location.pathname});
+  }, 1500);
+}); });
+hs.forEach(function(h){ if(h.id) io.observe(h); });
+})();
+</script>
 </body>
 </html>

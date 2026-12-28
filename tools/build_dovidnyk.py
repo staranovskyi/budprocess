@@ -215,6 +215,29 @@ def parse(path):
     return meta, body
 
 
+# Подія guide_section: до яких розділів дочитали (2026-12-28). Розділ рахується раз за перегляд, якщо через 1,5 с після появи
+# його заголовка розділ і далі на екрані, тож швидке гортання не рахується. section = «номер id», номер — порядок у статті.
+READ_JS = """<script>
+(function(){
+var hs = [].slice.call(document.querySelectorAll('article.art h2')), seen = {};
+if(!hs.length || !('IntersectionObserver' in window)) return;
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+  if(!e.isIntersecting) return;
+  var i = hs.indexOf(e.target);
+  setTimeout(function(){
+    if(seen[i] || document.hidden) return;
+    var top = hs[i].getBoundingClientRect().top, end = hs[i+1] ? hs[i+1].getBoundingClientRect().top : Infinity;
+    if(top > innerHeight || end < 90) return;
+    seen[i] = 1; io.unobserve(hs[i]);
+    if(typeof gtag === 'function') gtag('event','guide_section',{section: ('0' + (i+1)).slice(-2) + ' ' + hs[i].id, page: location.pathname});
+  }, 1500);
+}); });
+hs.forEach(function(h){ if(h.id) io.observe(h); });
+})();
+</script>
+"""
+
+
 def page(meta, body, others):
     slug = meta["slug"]
     standalone = meta.get("kind") == "page"
@@ -296,7 +319,7 @@ def page(meta, body, others):
 </main>
 {footer()}
 {SCRIPTS}
-{meta["tail"].strip() + chr(10) if meta["tail"].strip() else ""}</body>
+{'' if standalone else READ_JS}{meta["tail"].strip() + chr(10) if meta["tail"].strip() else ""}</body>
 </html>
 """
 
