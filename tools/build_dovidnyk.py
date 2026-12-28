@@ -244,6 +244,7 @@ def page(meta, body, others):
     more_block = "" if standalone else f'<div class="more"><h2>Ще в довіднику</h2><ul>{more}</ul></div>'
     crumbs = (f'<a href="/">Головна</a> → {meta.get("short", meta["h1"])}' if standalone
               else f'<a href="/">Головна</a> → <a href="/dovidnyk/">Довідник</a> → {meta.get("short", meta["h1"])}')
+    lead_tag = "div" if "<ul" in meta["lead"] else "p"   # список не може стояти в <p>
     return f"""<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -285,7 +286,7 @@ def page(meta, body, others):
 <article class="art">
 <div class="crumbs">{crumbs}</div>
 <h1>{meta["h1"]}</h1>
-<p class="lead">{meta["lead"]}</p>
+<{lead_tag} class="lead">{meta["lead"]}</{lead_tag}>
 {byline}
 {body.strip()}
 {CTA if meta.get("cta") == "yes" and not standalone else ''}
