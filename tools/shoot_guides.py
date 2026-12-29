@@ -7,7 +7,7 @@
 Запуск: <kbp_tool_stage1>\\.venv\\Scripts\\python tools/shoot_guides.py avk|review|tender   (три окремі — можна одночасно)
 Файли: будова АВК-5 вигадана (tests/test_avk.py), кошториси й томи — знеособлені копії, зроблені для відео.
 """
-import glob, io, pathlib, sys, tempfile, time
+import glob, io, json, pathlib, sys, tempfile, time
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
@@ -19,7 +19,9 @@ EMAIL = "koshtorysnyk@example.com"
 # На знімках не має бути справжніх об'єктів, адрес і сум, за якими їх можна знайти (вимога власника 2026-12-29).
 # Суми договірної ціни знаходяться на Prozorro, тому їх підмінено так само, як у відео.
 TENDER_OBJ = "Капітальний ремонт їдальні громадської будівлі (назву й адресу приховано)"
-MASK = r"""obj => { const R = [[/22\s?810\s?134,81/g, '24 136 905,27'], [/17\s?242,979/g, '18 245,613'], [/17\s?242\s?979/g, '18 245 613']];
+# Справжні значення — лише в локальному файлі: ця тека публікується разом із сайтом.
+HIDE = json.loads((DEMO / "Відео_Договірна" / "підготовка" / "mask_guides.json").read_text(encoding="utf-8"))
+MASK = "obj => { const R = " + json.dumps(HIDE["replace"]) + r""".map(x => [new RegExp(x[0], 'g'), x[1]]);
     const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { let t = w.currentNode.data; for (const [a, b] of R) t = t.replace(a, b); if (t !== w.currentNode.data) w.currentNode.data = t; }
     for (const s of ['#k_obj', '#v_job h1']) { const e = document.querySelector(s); if (e && e.textContent.trim()) e.textContent = obj; } }"""
 
@@ -116,7 +118,7 @@ def tender(pg, ctx):
     im = Image.open(ROOT / "img" / "tnd-zvit.webp")
     im.crop((0, 0, 1200, 630)).save(ROOT / "img" / "tnd-card.webp", quality=84, method=6)
     t = pg.inner_text("body")
-    print("витік:", [x for x in ("22 810", "17 242", "Чупах", "Зеленівк") if x in t.replace("\u00a0", " ")])
+    print("витік:", [x for x in HIDE["leak"] if x in t.replace("\u00a0", " ")])
 
 
 if __name__ == "__main__":
